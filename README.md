@@ -15,18 +15,22 @@
 
 ## 规则
 
-只有五条：
+七条：
 
 | 规则 | 走向 |
 |---|---|
-| 常用国内网站（按域名清单） | 直连 |
+| 局域网、广告拦截（按域名清单） | 直连 / 拦截 |
+| 常用国内网站（ACL4SSR 域名清单） | 直连 |
 | 苹果海外下载站 `secure-appldnld.apple.com` | 当前选中的节点 |
 | 苹果服务（按域名清单） | 直连 |
+| 国内域名总清单（blackmatrix7 ChinaMax，11 万条） | 直连 |
 | 其他国内 IP | 直连 |
 | 其余全部 | 当前选中的节点 |
 
 用 Claude、ChatGPT、Gemini 等 AI 服务的话，节点要选美国等支持的地区。
 
-DNS 用阿里 `223.5.5.5` 和腾讯 `119.29.29.29` 的普通查询。常用国内网站按域名直连，不依赖 DNS 解析出的 IP，避免被绕到海外节点。
+DNS 用阿里 `223.5.5.5` 和腾讯 `119.29.29.29` 的加密查询（DoH）。常用国内网站按域名直连，不依赖 DNS 解析出的 IP，避免被绕到海外节点。
 
-国内和苹果域名清单都来自 [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)，由作者持续更新。
+国内域名分两层：ACL4SSR 那张只有 726 行、偏手工维护，新域名跟不上；下面再用 blackmatrix7 的 ChinaMax 域名集兜住 11 万条。少了这一层，豆包、DeepSeek、建行官网这类没被 ACL4SSR 收录的国内站会一路掉到「其余全部」走代理。
+
+域名清单都来自 [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) 和 [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)，由作者持续更新。
